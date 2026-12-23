@@ -90,7 +90,17 @@ def run():
         call(path+'/url',{'url':base+'/center.html?cve='+c['cve']+'#cves'})
         wait(lambda:js("return document.querySelector('#cards article')?.textContent.includes(arguments[0])",c['cve']))
         assert js("return document.querySelector('#q').value===arguments[0]",c['cve'])
-        print('Browser smoke: desktop and mobile center, radar navigation, direct CVE link and local preferences OK.')
+        # Patch Manager uses only public data. Direct CVE navigation and mobile view.
+        call(path+'/url',{'url':base+'/patch.html?cve='+c['cve']})
+        wait(lambda:js("return document.querySelector('#patch-results article')?.textContent.includes(arguments[0])",c['cve']))
+        assert js("return document.querySelector('#patch-query').value===arguments[0]",c['cve'])
+        assert js("return document.querySelector('#patch-results article a').href.includes(arguments[0])",c['cve'])
+        cdp('Emulation.setDeviceMetricsOverride',{'width':390,'height':844,'deviceScaleFactor':2,'mobile':True})
+        wait(lambda:js("return innerWidth<=400"))
+        assert js("return document.documentElement.scrollWidth<=innerWidth+3"),'Patch Manager mobile horizontal overflow'
+        js("document.querySelector('#patch-query').value='NO_MATCH_CVE';document.querySelector('#patch-query').dispatchEvent(new Event('input'))")
+        assert js("return document.querySelectorAll('#patch-results article').length===0")
+        print('Browser smoke: desktop and mobile center, radar, Patch Manager, direct CVE links and local preferences OK.')
     finally:
         if sid:
             try:call('/session/'+sid,method='DELETE')

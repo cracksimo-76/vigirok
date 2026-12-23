@@ -28,6 +28,12 @@ Avant fusion : valider les journaux, les données collectées, l'enrichissement,
 
 Pour ouvrir localement un artefact extrait : `python3 -m http.server 8000 --bind 127.0.0.1`, puis `http://127.0.0.1:8000/center.html`.
 
+## Patch Manager — pilote prioritaire
+
+Entrée `Patch Manager` dans le centre de décision : file de qualification des CVE publiques, filtres, références documentaires et liens vers les fiches. Cette interface ne collecte aucun inventaire privé et ne commande pas les machines.
+
+Le moteur local `patcher/Vigirok-Patcher.ps1` utilise Windows Update Agent sur un poste Windows 11 pilote. Scan et simulation sans installation ; exécution d'une mise à jour de sécurité exacte seulement avec approbation locale, ticket, cible, fenêtre UTC et reprise confirmée ; téléchargement, installation, contrôle et journal local. Aucun redémarrage forcé, aucun serveur, aucun téléchargement d'un lien CVE. Le script est livré non signé pour laboratoire, pas pour production. Voir [le guide du pilote](patcher/README.md). Le workflow teste les garde-fous sans appeler WUA et livre un artefact distinct ; aucun poste n'est mis à jour en CI.
+
 ## Notifications : désactivées par défaut
 
 En production uniquement, une activation explicite de la variable Actions `VIGIROK_NOTIFICATIONS_ENABLED=true` est nécessaire, en plus de secrets Actions `NTFY_TOPIC` et `NTFY_TOKEN`. Ne jamais les stocker dans Git. Choisir un topic protégé et vérifier les conditions tarifaires du fournisseur avant activation. Seuls des identifiants et libellés de veille publique sont envoyés ; aucun inventaire, aucune préférence. La file limite les pertes lors d'un échec réseau, mais une interruption entre livraison et sauvegarde peut entraîner une répétition. Aucun envoi réel n'est validé tant que cette option reste désactivée.

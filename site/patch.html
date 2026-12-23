@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self';connect-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#0b1220">
+<title>VIGIROK · Patch Manager</title>
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./center.css">
+<link rel="stylesheet" href="./patch.css">
+<script defer src="./patch.js"></script>
+</head>
+<body><main>
+<header><div class="brand"><img src="./icons/icon-192.png" width="54" height="54" alt=""><div><div class="eyebrow">VIGIROK / V5.0 RC3</div><h1>Patch Manager</h1></div></div><a class="button" href="./center.html">← Centre de décision</a></header>
+<section class="intro"><div><h2>Préparer et contrôler les remédiations</h2><p>Les CVE publiques orientent la revue. L'applicabilité et les mises à jour installables sont déterminées localement par le moteur Windows Update.</p></div><div class="status-pill">Pilote Windows 11 · exécution locale</div></section>
+<div class="grid" id="patch-kpis"><div class="kpi"><b>—</b><small>CVE à examiner</small></div><div class="kpi"><b>—</b><small>Références Patch présentes</small></div><div class="kpi"><b>—</b><small>Documentation à compléter</small></div></div>
+<p class="notice" id="patch-status" role="status">Chargement de la veille…</p>
+<section class="panel">
+<h2>File de qualification</h2>
+<p>Un lien Patch ou un contournement n'est pas une preuve de correctif applicable. Aucune commande ni aucun paquet provenant d'une fiche CVE ne sera exécuté.</p>
+<div class="filters">
+<label>Recherche<input type="search" id="patch-query" placeholder="CVE, produit, technologie"></label>
+<label>Période<select id="patch-period"><option value="day">24 h</option><option value="week" selected>7 jours</option><option value="all">Historique disponible</option></select></label>
+<label>Priorité<select id="patch-priority"><option value="">Toutes</option><option>P1</option><option>P2</option><option>NQ</option><option>P3</option></select></label>
+<label>Éléments disponibles<select id="patch-evidence"><option value="">Tous</option><option value="patch">Référence Patch</option><option value="missing">Versions / mesures manquantes</option></select></label>
+<div class="filter-actions"><button id="patch-refresh">Actualiser</button><button id="patch-reset">Réinitialiser</button></div>
+</div>
+<p id="patch-count" role="status"></p>
+<div id="patch-results"></div>
+<button id="patch-more" hidden>Afficher plus</button>
+</section>
+<section class="panel">
+<h2>Cycle d'installation locale</h2>
+<div class="patch-steps">
+<div><strong>1. Détection</strong><p>Scan des mises à jour de sécurité proposées par la source Windows Update configurée.</p></div>
+<div><strong>2. Simulation</strong><p>Qualification de l'identifiant, de la révision, des contraintes et de la récupération.</p></div>
+<div><strong>3. Approbation</strong><p>Un poste pilote, un correctif, un ticket, une fenêtre UTC et une autorisation explicite.</p></div>
+<div><strong>4. Installation</strong><p>Téléchargement et installation via WUA. Arrêt sur erreur ou changement de conditions.</p></div>
+<div><strong>5. Vérification</strong><p>Journal local, contrôle de l'installation et redémarrage planifié séparément si nécessaire.</p></div>
+</div>
+<div class="notice">Cette page publique ne peut ni piloter les postes, ni lire leur inventaire, ni confirmer une installation. Ne saisissez aucune donnée du SI dans GitHub ou sur cette page.</div>
+<p><a class="button" href="https://github.com/cracksimo-76/vigirok/tree/v5-development/patcher" target="_blank" rel="noopener noreferrer">Moteur local et guide d'utilisation</a></p>
+<small>Le pilote n'est pas un service de déploiement centralisé et aucun serveur n'est autorisé. Le retour arrière doit être préparé et validé par l'équipe locale.</small>
+</section>
+<footer>VIGIROK · veille publique uniquement · aucune connexion aux équipements depuis GitHub Pages.</footer>
+</main></body></html>
